@@ -1,0 +1,19 @@
+[package]
+name = "ferrous-native-hermes"
+description = "Safe, minimal bindings to the Hermes JavaScript engine for Ferrous Native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+links = "ferrous_hermes"
+
+[dependencies]
+ferrous-native-core.workspace = true
+thiserror.workspace = true
+
+[build-dependencies]
+cc.workspace = true
+
+[lints]
+workspace = true
