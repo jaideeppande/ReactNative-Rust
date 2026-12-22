@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 361745033f6db4067de827d7a1ec33d2c6f714b2dcf02b67d917a0ec6daf20f2 # shrinks to edits = [Add { parent: 0, before: None, height: 0, z: 0 }, Add { parent: 5371283130096204846, before: None, height: 0, z: 0 }, Remove { node: 12673672290265350214 }, Add { parent: 0, before: None, height: 0, z: 0 }, Add { parent: 340456217132438529, before: None, height: 0, z: 0 }, Move { node: 6754835175100950877, parent: 818502736234000223, before: None }, Commit, Remove { node: 11857412667330269199 }]

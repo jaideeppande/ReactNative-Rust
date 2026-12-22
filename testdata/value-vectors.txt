@@ -1,0 +1,10 @@
+# Shared test vectors for the value format (see crates/core/src/value.rs).
+# Each line is the encoded bytes in hex, a space, and the same value as JSON or `undefined`.
+00 undefined
+01 null
+02 false
+03 true
+04000000000000f8bf -1.5
+050700000068c3a9f09fa680 "h\u00e9\ud83e\udd80"
+060300000004000000000000f03f05010000006101 [1,"a",null]
+07020000000100000061030100000062060100000007010000000100000063040000000000000040 {"a":true,"b":[{"c":2}]}

@@ -1,0 +1,20 @@
+{
+  "name": "counter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "bundle": "node ../../scripts/bundle.mjs .",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ferrous-native": "*",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "hermes-compiler": "260318099.0.9",
+    "metro": "0.88.2",
+    "typescript": "^7.1.0"
+  }
+}
