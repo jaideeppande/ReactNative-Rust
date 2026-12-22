@@ -1,5 +1,6 @@
 //! Macros for writing Ferrous Native modules. Use them through the
 //! `ferrous-native` crate, which has the documentation and examples.
+#![forbid(unsafe_code)]
 
 use proc_macro::TokenStream;
 use proc_macro2::{Span, TokenStream as Tokens};

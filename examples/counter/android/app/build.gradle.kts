@@ -32,7 +32,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    testOptions.unitTests.isIncludeAndroidResources = true
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // An emulator that Gradle manages: ./gradlew phoneDebugAndroidTest
+        managedDevices.localDevices.create("phone") {
+            device = "Pixel 6"
+            apiLevel = 35
+            systemImageSource = "aosp"
+            testedAbi = "x86_64"
+        }
+    }
 }
 
 dependencies {

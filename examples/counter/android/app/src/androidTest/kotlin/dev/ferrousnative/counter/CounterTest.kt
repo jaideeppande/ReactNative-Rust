@@ -40,8 +40,9 @@ class CounterTest {
         tap("Find prime")
         waitForText("Prime number 2 is 3")
 
-        // CI copies this out of the emulator.
-        val folder = context.getExternalFilesDir(null)!!
-        assertTrue(device.takeScreenshot(File(folder, "counter.png")))
+        // Gradle copies what is in this folder out of the emulator.
+        InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")?.let {
+            assertTrue(device.takeScreenshot(File(it, "counter.png")))
+        }
     }
 }

@@ -1,0 +1,80 @@
+# The Xcode project, for XcodeGen:
+#
+#   scripts/fetch-hermes.sh ios && (cd examples/counter/ios && xcodegen)
+name: Counter
+options:
+  bundleIdPrefix: dev.ferrousnative
+  deploymentTarget:
+    iOS: "15.1"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # The build scripts below run cargo and node, which read the repository.
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+packages:
+  FerrousNative:
+    path: ../../../platform/ios
+targets:
+  Counter:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: FerrousNative
+      - framework: ../../../.hermes/ios/hermesvm.xcframework
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ferrousnative.counter
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: >-
+          UIInterfaceOrientationPortrait
+          UIInterfaceOrientationLandscapeLeft
+          UIInterfaceOrientationLandscapeRight
+        TARGETED_DEVICE_FAMILY: "1,2"
+        # From scripts/build-ios.sh.
+        OTHER_LDFLAGS: ["$(inherited)", "$(DERIVED_FILE_DIR)/rust/libcounter.a", "-lc++"]
+    preBuildScripts:
+      - name: Build Rust
+        basedOnDependencyAnalysis: false
+        outputFiles: ["$(DERIVED_FILE_DIR)/rust/libcounter.a"]
+        script: |
+          "$SRCROOT/../../../scripts/build-ios.sh" counter "$DERIVED_FILE_DIR/rust"
+      - name: Bundle JavaScript
+        basedOnDependencyAnalysis: false
+        outputFiles: ["$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/main.hbc"]
+        script: |
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+          node "$SRCROOT/../../../scripts/bundle.mjs" "$SRCROOT/.." \
+            "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+  CounterTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - path: ../../../testdata/value-vectors.txt
+        buildPhase: resources
+    dependencies:
+      - target: Counter
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  CounterUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Counter
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Counter:
+    build:
+      targets:
+        Counter: all
+    test:
+      targets: [CounterTests, CounterUITests]

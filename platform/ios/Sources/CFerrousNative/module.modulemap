@@ -1,0 +1,4 @@
+module CFerrousNative [system] {
+  header "../../../../crates/runtime/include/ferrous_native.h"
+  export *
+}
