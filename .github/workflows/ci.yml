@@ -59,10 +59,7 @@ jobs:
           RUSTDOCFLAGS: -D warnings
       - name: Run the Android app on this computer
         working-directory: examples/counter/android
-        run: |
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
-          [ -d "$ANDROID_NDK_HOME" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
-          ./gradlew :ferrous-native:testDebugUnitTest :app:testDebugUnitTest -Pabis=x86_64
+        run: ./gradlew :ferrous-native:testDebugUnitTest :app:testDebugUnitTest
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -86,7 +83,8 @@ jobs:
           key: android-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
       - name: Install the NDK and Rust targets
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          # Not `yes |`, which fails once sdkmanager stops reading.
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" <<< y > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
           rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
       - run: npm ci && npm run build

@@ -50,11 +50,13 @@ fetch_host() {
   git -C "$WORK/src" fetch --quiet --depth 1 https://github.com/facebook/hermes "$COMMIT"
   git -C "$WORK/src" checkout --quiet FETCH_HEAD
   # UNICODE_LITE avoids needing ICU. It only affects locale-aware functions.
+  # The tools include hermesc, which compiles the JavaScript inside Hermes.
   cmake -S "$WORK/src" -B "$WORK/build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     -DHERMES_ENABLE_TEST_SUITE=OFF \
-    -DHERMES_ENABLE_TOOLS=OFF \
+    -DHERMES_ENABLE_DEBUGGER=OFF \
+    -DHERMES_ENABLE_TOOLS=ON \
     -DHERMES_UNICODE_LITE=ON
   cmake --build "$WORK/build" --target hermesvm_a boost_context
   mkdir "$WORK/host"
