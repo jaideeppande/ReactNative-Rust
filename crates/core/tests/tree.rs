@@ -621,11 +621,10 @@ proptest! {
     ) {
         let mut tree = Tree::new(100.0, 100.0, 2.0);
         for items in commands {
-            if let Ok(command) = Command::from_value(&Value::Array(items)) {
-                if tree.commit([command], &mut measure).is_err() {
+            if let Ok(command) = Command::from_value(&Value::Array(items))
+                && tree.commit([command], &mut measure).is_err() {
                     break;
                 }
-            }
         }
     }
 }

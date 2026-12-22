@@ -1,0 +1,25 @@
+[package]
+name = "ferrous-native"
+description = "React Native-style mobile apps in JavaScript on a Rust core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Builds the JNI entry points on desktop too, for tests on a normal JVM.
+jni = ["dep:jni"]
+
+[dependencies]
+ferrous-native-core.workspace = true
+ferrous-native-hermes.workspace = true
+ferrous-native-macros.workspace = true
+jni = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni.workspace = true
+
+[lints]
+workspace = true

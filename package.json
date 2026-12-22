@@ -1,0 +1,12 @@
+{
+  "name": "ferrous-native-workspace",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["packages/*", "examples/*"],
+  "scripts": {
+    "build": "npm run build -w ferrous-native",
+    "test": "npm run build && npm test -w ferrous-native && npm run typecheck -w counter",
+    "bundle": "npm run build && npm run bundle -w counter"
+  }
+}

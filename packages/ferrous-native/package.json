@@ -1,0 +1,46 @@
+{
+  "name": "ferrous-native",
+  "version": "0.1.0",
+  "description": "React Native-style mobile apps in JavaScript on a Rust core",
+  "license": "MIT",
+  "repository": "github:jaideeppande/ReactNative-Rust",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./setup": {
+      "types": "./dist/setup.d.ts",
+      "default": "./dist/setup.js"
+    },
+    "./metro-config": "./metro-config.cjs"
+  },
+  "files": [
+    "dist",
+    "metro-config.cjs"
+  ],
+  "sideEffects": [
+    "./dist/setup.js",
+    "./dist/index.js"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "react-reconciler": "0.34.0",
+    "@babel/runtime": "^7.28.0",
+    "@react-native/metro-babel-transformer": "0.89.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19.3.0",
+    "@types/react-reconciler": "^0.34.0",
+    "react": "19.3.1",
+    "typescript": "^7.1.0"
+  }
+}
