@@ -54,10 +54,9 @@ impl Timers {
             return None;
         }
         let Reverse((_, _, id)) = self.queue.pop()?;
-        match self.active.remove(&id) {
-            // Counted from now, so a slow app does not get a burst of ticks.
-            Some((_, Some(interval))) => self.schedule(now + interval, id, Some(interval)),
-            _ => {}
+        // Counted from now, so a slow app does not get a burst of ticks.
+        if let Some((_, Some(interval))) = self.active.remove(&id) {
+            self.schedule(now + interval, id, Some(interval));
         }
         Some(id)
     }

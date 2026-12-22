@@ -159,6 +159,9 @@ struct Surface {
     press: PressRecognizer,
 }
 
+/// A module, the method to call, and its arguments.
+type ModuleCall = (Arc<dyn Module>, String, Vec<Value>);
+
 /// Everything that functions called from JavaScript can reach.
 struct Shared {
     host: Arc<dyn Host>,
@@ -214,10 +217,7 @@ impl Shared {
         Ok(Value::Undefined)
     }
 
-    fn resolve_module(
-        &self,
-        args: &[Value],
-    ) -> Result<(Arc<dyn Module>, String, Vec<Value>), ModuleError> {
+    fn resolve_module(&self, args: &[Value]) -> Result<ModuleCall, ModuleError> {
         let text = |i: usize| args.get(i).and_then(Value::as_str).unwrap_or_default();
         let module = self
             .modules

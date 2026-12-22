@@ -32,8 +32,12 @@ export function App() {
         </Text>
       </View>
       <View style={styles.row}>
-        <Button label="−" name="Decrease" onPress={() => setCount((n) => Math.max(0, n - 1))} />
-        <Button label="+" name="Increase" onPress={() => setCount((n) => n + 1)} />
+        <View style={styles.half}>
+          <Button label="−" name="Decrease" onPress={() => setCount((n) => Math.max(0, n - 1))} />
+        </View>
+        <View style={styles.half}>
+          <Button label="+" name="Increase" onPress={() => setCount((n) => n + 1)} />
+        </View>
       </View>
       <Button label={`Find prime number ${count}`} name="Find prime" onPress={findPrime} />
       <Text style={styles.caption} testID="answer">
@@ -77,8 +81,8 @@ const styles = StyleSheet.create({
   caption: { fontSize: 16, color: '#6b5f58', textAlign: 'center' },
   strong: { fontWeight: 'bold', color: '#2b2320' },
   row: { flexDirection: 'row', gap: 16 },
+  half: { flex: 1 },
   button: {
-    flexGrow: 1,
     alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 20,

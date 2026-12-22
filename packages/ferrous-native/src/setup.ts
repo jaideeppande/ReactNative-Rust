@@ -106,7 +106,9 @@ const hermes = target.HermesInternal;
 if (hermes?.enablePromiseRejectionTracker) {
   hermes.enablePromiseRejectionTracker({
     allRejections: true,
-    onUnhandled: (_id: number, error: unknown) => reportError(error),
+    // Not fatal, as in React Native.
+    onUnhandled: (_id: number, error: unknown) =>
+      target.console.error('Unhandled promise rejection:', error),
     onHandled: ignore,
   });
 }
