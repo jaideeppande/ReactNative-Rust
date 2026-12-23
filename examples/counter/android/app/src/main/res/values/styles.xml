@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Counter" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="background">#f4f1ee</color>
+
+    <style name="Theme.Counter" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Shows behind the status and navigation bars. -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <!-- Dark icons on it. -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
 </resources>

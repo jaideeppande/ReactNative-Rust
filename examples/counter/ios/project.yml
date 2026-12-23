@@ -34,6 +34,12 @@ targets:
           UIInterfaceOrientationPortrait
           UIInterfaceOrientationLandscapeLeft
           UIInterfaceOrientationLandscapeRight
+        # iPads require all of them, for apps that can share the screen.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: >-
+          UIInterfaceOrientationPortrait
+          UIInterfaceOrientationPortraitUpsideDown
+          UIInterfaceOrientationLandscapeLeft
+          UIInterfaceOrientationLandscapeRight
         TARGETED_DEVICE_FAMILY: "1,2"
         # From scripts/build-ios.sh.
         OTHER_LDFLAGS: ["$(inherited)", "$(DERIVED_FILE_DIR)/rust/libcounter.a", "-lc++"]

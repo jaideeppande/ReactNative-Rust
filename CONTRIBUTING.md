@@ -17,7 +17,7 @@ Linux, Windows with WSL, or macOS, without a phone.
 | Rust | `cargo fmt --all`, `cargo clippy --workspace --all-targets`, `cargo test --workspace` |
 | JavaScript | `npm test`, then `npm run bundle` and `cargo test -p counter` |
 | A native module of the example | `UPDATE_TYPES=1 cargo test -p counter --test types` |
-| Kotlin | `./gradlew test` in `examples/counter/android`. Runs the whole app on your computer and saves screenshots in `app/build/screenshots`. |
+| Kotlin | `./gradlew test` in `examples/counter/android`, with Java 21. Runs the whole app on your computer and saves screenshots in `app/build/screenshots`. |
 | Swift | Without a Mac, let the pull request test it. The screenshots are attached to the CI run. |
 
 CI runs all of it, on both platforms.
