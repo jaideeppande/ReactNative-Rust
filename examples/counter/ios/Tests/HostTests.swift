@@ -50,7 +50,7 @@ final class SurfaceTests: XCTestCase {
   override func setUp() async throws {
     app = try FerrousApp(onError: { [unowned self] in errors.append($0) })
     surface = FerrousSurface(app: app, component: "Counter")
-    surface.frame = CGRect(x: 0, y: 0, width: 400, height: 800)
+    surface.frame = CGRect(x: 0, y: 0, width: 300, height: 600)
     window = UIWindow(frame: surface.frame)
     window.rootViewController = UIViewController()
     window.rootViewController!.view.addSubview(surface)
@@ -67,11 +67,13 @@ final class SurfaceTests: XCTestCase {
   func testLooksRight() async throws {
     let button = try XCTUnwrap(find("Increase"))
     let frame = button.convert(button.bounds, to: surface)
-    XCTAssertEqual(frame.width, 168)
-    XCTAssertEqual(color(at: CGPoint(x: 2, y: 2)), 0xf4f1ee)
+    XCTAssertEqual(frame.width, 118)
+
+    let picture = screenshot("surface")
+    assertColor(of: picture, at: CGPoint(x: 2, y: 2), is: 0xf4f1ee)
     // Inside the button but clear of its text, and outside its round corner.
-    XCTAssertEqual(color(at: CGPoint(x: frame.minX + 15, y: frame.midY)), 0xb7410e)
-    XCTAssertEqual(color(at: CGPoint(x: frame.minX, y: frame.minY)), 0xf4f1ee)
+    assertColor(of: picture, at: CGPoint(x: frame.minX + 15, y: frame.midY), is: 0xb7410e)
+    assertColor(of: picture, at: CGPoint(x: frame.minX, y: frame.minY), is: 0xf4f1ee)
   }
 
   func testScreenReaders() async throws {
@@ -111,15 +113,35 @@ final class SurfaceTests: XCTestCase {
     return nil
   }
 
-  private func color(at point: CGPoint) -> UInt32 {
-    surface.layoutIfNeeded()
+  /// What is really on the screen, unlike `CALayer.render(in:)`.
+  private func screenshot(_ name: String) -> UIImage {
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.preferredRange = .standard
+    let image = UIGraphicsImageRenderer(bounds: surface.bounds, format: format).image { _ in
+      XCTAssert(surface.drawHierarchy(in: surface.bounds, afterScreenUpdates: true))
+    }
+    let attachment = XCTAttachment(image: image)
+    attachment.name = name
+    attachment.lifetime = .keepAlways
+    add(attachment)
+    return image
+  }
+
+  /// Allows for rounding between color spaces.
+  private func assertColor(
+    of image: UIImage, at point: CGPoint, is expected: Int, line: UInt = #line
+  ) {
+    let area = CGRect(x: floor(point.x), y: floor(point.y), width: 1, height: 1)
     var pixel: [UInt8] = [0, 0, 0, 0]
     let context = CGContext(
       data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
       space: CGColorSpace(name: CGColorSpace.sRGB)!,
       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    context.translateBy(x: -point.x, y: -point.y)
-    surface.layer.render(in: context)
-    return UInt32(pixel[0]) << 16 | UInt32(pixel[1]) << 8 | UInt32(pixel[2])
+    context.draw(image.cgImage!.cropping(to: area)!, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+    let actual = pixel[0..<3].map(Int.init)
+    let wanted = [expected >> 16, expected >> 8 & 0xff, expected & 0xff]
+    let close = zip(actual, wanted).allSatisfy { abs($0 - $1) <= 2 }
+    XCTAssert(close, "the color at \(point) is \(actual), expected \(wanted)", line: line)
   }
 }

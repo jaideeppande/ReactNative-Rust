@@ -59,7 +59,8 @@ jobs:
           RUSTDOCFLAGS: -D warnings
       - name: Run the Android app on this computer
         working-directory: examples/counter/android
-        run: ./gradlew :ferrous-native:testDebugUnitTest :app:testDebugUnitTest
+        # Robolectric needs Java 21 to simulate this version of Android.
+        run: JAVA_HOME="$JAVA_HOME_21_X64" ./gradlew :ferrous-native:testDebugUnitTest :app:testDebugUnitTest
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -152,6 +153,12 @@ jobs:
           xcodebuild test -project Counter.xcodeproj -scheme Counter \
             -destination "id=$device" -derivedDataPath build/simulator \
             -resultBundlePath build/results.xcresult ONLY_ACTIVE_ARCH=YES -quiet
+      - name: Show what failed
+        if: failure()
+        working-directory: examples/counter/ios
+        run: |
+          [ ! -d build/results.xcresult ] || xcrun xcresulttool get test-results summary \
+            --path build/results.xcresult | jq '.testFailures'
       - name: Get the screenshots
         if: always()
         working-directory: examples/counter/ios
