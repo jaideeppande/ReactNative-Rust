@@ -19,7 +19,7 @@ jni = { version = "0.22", default-features = false }
 proc-macro2 = "1"
 proptest = "1.7"
 quote = "1"
-syn = { version = "2", features = ["full"] }
+syn = { version = "3", features = ["full"] }
 taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "flexbox"] }
 thiserror = "2"
 
